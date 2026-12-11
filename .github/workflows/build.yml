@@ -33,3 +33,13 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  keepalive:
+    # re-enables this job every night so GitHub never auto-pauses it after 60 quiet days
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow enable build.yml -R ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ github.token }}
